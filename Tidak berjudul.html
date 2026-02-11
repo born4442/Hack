@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TERMINAL ACCESS - SYSTEM EXPLOIT</title>
+    <style>
+        body {
+            background-color: #0a0a0a;
+            color: #00ff41;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            margin: 0;
+        }
+
+        .container {
+            border: 1px solid #00ff41;
+            padding: 20px;
+            width: 90%;
+            max-width: 600px;
+            box-shadow: 0 0 15px #00ff41;
+            background: rgba(0, 40, 0, 0.1);
+        }
+
+        h2 { text-align: center; text-transform: uppercase; letter-spacing: 5px; }
+
+        .input-group { margin-bottom: 15px; }
+        
+        label { display: block; margin-bottom: 5px; font-weight: bold; }
+
+        input {
+            width: 100%;
+            background: #000;
+            border: 1px solid #00ff41;
+            color: #00ff41;
+            padding: 8px;
+            box-sizing: border-box;
+            outline: none;
+        }
+
+        .btn-start {
+            width: 100%;
+            padding: 15px;
+            background: #00ff41;
+            color: #000;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            text-transform: uppercase;
+        }
+
+        .btn-start:hover { background: #008f11; }
+
+        #displayArea {
+            margin-top: 30px;
+            display: none;
+            width: 100%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            border: 1px solid #00ff41;
+            padding: 10px;
+            text-align: left;
+        }
+
+        .settings-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 18px;
+            color: #00ff41;
+            float: right;
+        }
+
+        /* Scanline effect */
+        body::before {
+            content: " ";
+            display: block;
+            position: absolute;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+            z-index: 2;
+            background-size: 100% 2px, 3px 100%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>System Database Access</h2>
+    
+    <div class="input-group">
+        <label>NO WHATSAPP :</label>
+        <input type="text" id="wa">
+    </div>
+    <div class="input-group">
+        <label>NAME TAG :</label>
+        <input type="text" id="name">
+    </div>
+    <div class="input-group">
+        <label>SEKOLAH :</label>
+        <input type="text" id="sekolah">
+    </div>
+    <div class="input-group">
+        <label>AKSES DIBATASI :</label>
+        <input type="text" id="nisn">
+    </div>
+    <div class="input-group">
+        <label>AKSES DIBATASI :</label>
+        <input type="text" id="nis">
+    </div>
+    <div class="input-group">
+        <label>AKSES DIBATASI :</label>
+        <input type="text" id="kelas">
+    </div>
+    <div class="input-group">
+        <label>AKSES DIBATASI :</label>
+        <input type="text" id="absen">
+    </div>
+
+    <button class="btn-start" onclick="startHack()">START HACK</button>
+
+    <div id="displayArea">
+        <button class="settings-btn" onclick="editData()">⚙️</button>
+        <h3>RESULT DATA FOUND:</h3>
+        <table>
+            <tr><td>WHATSAPP</td><td id="resWa"></td></tr>
+            <tr><td>NAME TAG</td><td id="resName"></td></tr>
+            <tr><td>SEKOLAH</td><td id="resSekolah"></td></tr>
+            <tr><td>NISN</td><td id="resNisn"></td></tr>
+            <tr><td>NAMA</td><td id="resNis"></td></tr>
+            <tr><td>AKSES DIBATASI</td><td id="resKelas"></td></tr>
+            <tr><td>AKSES DIBATASI</td><td id="resAbsen"></td></tr>
+        </table>
+    </div>
+</div>
+
+<script>
+    function startHack() {
+        // Mengambil data dari input
+        document.getElementById('resWa').innerText = document.getElementById('wa').value;
+        document.getElementById('resName').innerText = document.getElementById('name').value;
+        document.getElementById('resSekolah').innerText = document.getElementById('sekolah').value;
+        document.getElementById('resNisn').innerText = document.getElementById('nisn').value;
+        document.getElementById('resNis').innerText = document.getElementById('nis').value;
+        document.getElementById('resKelas').innerText = document.getElementById('kelas').value;
+        document.getElementById('resAbsen').innerText = document.getElementById('absen').value;
+
+        // Menampilkan tabel data
+        document.getElementById('displayArea').style.display = 'block';
+        window.scrollTo(0, document.body.scrollHeight);
+    }
+
+    function editData() {
+        // Fokus kembali ke input atas untuk edit
+        document.getElementById('wa').focus();
+        alert("Mode Edit Aktif. Silakan ubah data pada form di atas.");
+    }
+</script>
+
+</body>
+</html>
